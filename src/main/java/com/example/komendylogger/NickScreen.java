@@ -9,7 +9,7 @@ public class NickScreen extends Screen {
     private TextFieldWidget nickField;
 
     public NickScreen() {
-        super(Text.literal("Komendy gracza"));
+        super(Text.literal("Czat gracza"));
     }
 
     @Override
@@ -20,16 +20,16 @@ public class NickScreen extends Screen {
         addDrawableChild(nickField);
         setInitialFocus(nickField);
 
-        addDrawableChild(ButtonWidget.builder(Text.literal("Pokaz komendy"), b -> wyslij())
+        addDrawableChild(ButtonWidget.builder(Text.literal("Pokaz"), b -> wyslij())
                 .dimensions(width / 2 - 100, height / 2 + 10, 200, 20)
                 .build());
     }
 
     private void wyslij() {
         String nick = nickField.getText().trim();
-        if (!nick.isEmpty() && client != null && client.player != null) {
-            client.player.networkHandler.sendChatCommand("komendyysiema82820 " + nick);
-        }
         close();
+        if (!nick.isEmpty()) {
+            KomendyLoggerClient.pokaz(nick);
+        }
     }
 }
