@@ -3,13 +3,14 @@
   "id": "komendylogger",
   "version": "${version}",
   "name": "Komendy Logger",
-  "description": "Loguje komendy graczy (bez prywatnych wiadomosci) i udostepnia je adminom przez komende.",
+  "description": "Loguje komendy graczy (bez prywatnych wiadomosci) i udostepnia je przez komende.",
   "authors": ["Ty"],
   "contact": {},
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.example.komendylogger.KomendyLogger"]
+    "main": ["com.example.komendylogger.KomendyLogger"],
+    "client": ["com.example.komendylogger.KomendyLoggerClient"]
   },
   "depends": {
     "fabricloader": ">=0.18.4",
