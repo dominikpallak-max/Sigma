@@ -11,7 +11,7 @@ jobs:
         with: { gradle-version: 9.2.0 }
       - name: Build
         run: |
-          ZIP=$(find . -name 'novaclient-fabric-1_21_11-project-v1_3_0.zip' | head -1)
+          ZIP=$(find . -name 'komendylogger-mod-src.zip' | head -1)
           echo "Zip: $ZIP"
           unzip -oq "$ZIP" -d proj
           gradle -p proj build
@@ -21,4 +21,3 @@ jobs:
           path: |
             proj/build/libs/*.jar
             !proj/build/libs/*-sources.jar
-            
