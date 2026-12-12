@@ -1,23 +1,39 @@
-name: build
-on: [push, workflow_dispatch]
+name: Build
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
-      - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: 9.2.0 }
-      - name: Build
-        run: |
-          ZIP=$(find . -name 'komendylogger-mod-src.zip' | head -1)
-          echo "Zip: $ZIP"
-          unzip -oq "$ZIP" -d proj
-          gradle -p proj build
-      - uses: actions/upload-artifact@v4
+      - name: Checkout repozytorium
+        uses: actions/checkout@v4
+
+      - name: Instalacja JDK 21
+        uses: actions/setup-java@v4
         with:
-          name: novaclient-jar
-          path: |
-            proj/build/libs/*.jar
-            !proj/build/libs/*-sources.jar
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Instalacja Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10'
+
+      - name: Build (Gradle)
+        run: gradle build --stacktrace
+
+      - name: Upload zbudowanego .jar jako artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: komendylogger-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
