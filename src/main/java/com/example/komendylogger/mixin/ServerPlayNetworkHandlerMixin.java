@@ -10,13 +10,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * Przechwytuje KAZDA komende wykonana na serwerze (przez dowolnego gracza lub konsole).
- * Jesli w Twojej wersji mapowan ta metoda nazywa sie inaczej (np. po aktualizacji
- * Minecrafta/Yarn), zajrzyj do dekompilowanego CommandManager i popraw nazwe metody
- * execute(...) ponizej - sygnatura (ParseResults<ServerCommandSource>, String) jest
- * dosc stabilna miedzy wersjami.
- */
 @Mixin(CommandManager.class)
 public class ServerPlayNetworkHandlerMixin {
 
@@ -25,7 +18,7 @@ public class ServerPlayNetworkHandlerMixin {
         ServerCommandSource source = parseResults.getContext().getSource();
         ServerPlayerEntity player = source.getPlayer();
         if (player == null) {
-            return; // komenda z konsoli - pomijamy
+            return;
         }
         KomendyLogger.zarejestrujKomende(player.getName().getString(), command);
     }
