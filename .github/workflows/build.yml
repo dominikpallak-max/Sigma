@@ -10,10 +10,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.10' }
       - name: Build
-        run: gradle build
+        run: |
+          ZIP=$(find . -name 'komendylogger-mod-src.zip' | head -1)
+          echo "Zip: $ZIP"
+          unzip -oq "$ZIP" -d proj
+          PROJ_DIR=$(find proj -maxdepth 3 -name 'build.gradle' -printf '%h\n' | head -1)
+          echo "Projekt w: $PROJ_DIR"
+          gradle -p "$PROJ_DIR" build
       - uses: actions/upload-artifact@v4
         with:
           name: novaclient-jar
           path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            proj/**/build/libs/*.jar
+            !proj/**/build/libs/*-sources.jar
