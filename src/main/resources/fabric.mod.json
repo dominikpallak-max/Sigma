@@ -3,16 +3,14 @@
   "id": "komendylogger",
   "version": "${version}",
   "name": "Komendy Logger",
-  "description": "Loguje komendy graczy (bez prywatnych wiadomosci) i udostepnia je przez komende.",
+  "description": "Klient: zapisuje czat i pokazuje linie z podanym nickiem.",
   "authors": ["Ty"],
   "contact": {},
   "license": "MIT",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
-    "main": ["com.example.komendylogger.KomendyLogger"],
     "client": ["com.example.komendylogger.KomendyLoggerClient"]
   },
-  "mixins": ["komendylogger.mixins.json"],
   "depends": {
     "fabricloader": ">=0.18.4",
     "minecraft": "~1.21.11",
