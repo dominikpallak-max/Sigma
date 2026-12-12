@@ -3,10 +3,8 @@ package com.example.komendylogger;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.command.argument.EntityArgumentType;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
-import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 
 import java.util.*;
@@ -16,26 +14,22 @@ public class KomendyLogger implements ModInitializer {
 
     public static final String MOD_ID = "komendylogger";
 
-    // Nazwa gracza (lowercase) -> lista wpisanych komend (od wejscia na serwer w tej sesji)
     private static final Map<String, List<String>> LOGS = new ConcurrentHashMap<>();
 
-    // Komendy, ktorych NIGDY nie logujemy - prywatne wiadomosci
     private static final Set<String> IGNOROWANE_KOMENDY = Set.of(
             "msg", "tell", "w", "r", "whisper", "emsg", "message", "etell", "reply"
     );
 
     @Override
     public void onInitialize() {
-        // Czyscimy log gracza przy kazdym wejsciu na serwer - liczymy od "tej sesji"
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             String name = handler.getPlayer().getName().getString().toLowerCase(Locale.ROOT);
             LOGS.put(name, Collections.synchronizedList(new ArrayList<>()));
         });
 
-        // Rejestracja komendy admina: /komendyysiema82820 <nick>
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(CommandManager.literal("komendyysiema82820")
-                    .requires(src -> src.hasPermissionLevel(2)) // tylko OP
+                    .requires(src -> src.hasPermissionLevel(2))
                     .then(CommandManager.argument("nick", net.minecraft.command.argument.StringArgumentType.word())
                             .executes(ctx -> pokazLog(ctx.getSource(),
                                     net.minecraft.command.argument.StringArgumentType.getString(ctx, "nick")))
@@ -68,10 +62,6 @@ public class KomendyLogger implements ModInitializer {
         return 1;
     }
 
-    /**
-     * Wywolywane z mixina przy kazdej wykonanej komendzie.
-     * Filtruje komendy prywatnych wiadomosci.
-     */
     public static void zarejestrujKomende(String playerName, String fullCommand) {
         if (playerName == null || fullCommand == null || fullCommand.isBlank()) return;
 
@@ -79,7 +69,7 @@ public class KomendyLogger implements ModInitializer {
         String label = cmd.split(" ", 2)[0].toLowerCase(Locale.ROOT);
 
         if (IGNOROWANE_KOMENDY.contains(label)) {
-            return; // nie logujemy prywatnych wiadomosci
+            return;
         }
 
         String key = playerName.toLowerCase(Locale.ROOT);
