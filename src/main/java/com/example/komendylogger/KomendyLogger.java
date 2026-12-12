@@ -3,9 +3,12 @@ package com.example.komendylogger;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 
 import java.util.*;
@@ -23,6 +26,8 @@ public class KomendyLogger implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        PayloadTypeRegistry.playS2C().register(OpenGuiPayload.ID, OpenGuiPayload.CODEC);
+
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             String name = handler.getPlayer().getName().getString().toLowerCase(Locale.ROOT);
             LOGS.put(name, Collections.synchronizedList(new ArrayList<>()));
@@ -30,6 +35,15 @@ public class KomendyLogger implements ModInitializer {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(CommandManager.literal("komendyysiema82820")
+                    .executes(ctx -> {
+                        ServerPlayerEntity p = ctx.getSource().getPlayer();
+                        if (p != null && ServerPlayNetworking.canSend(p, OpenGuiPayload.ID)) {
+                            ServerPlayNetworking.send(p, new OpenGuiPayload());
+                        } else {
+                            ctx.getSource().sendFeedback(() -> Text.literal("Uzyj: /komendyysiema82820 <nick>"), false);
+                        }
+                        return 1;
+                    })
                     .then(CommandManager.argument("nick", StringArgumentType.word())
                             .executes(ctx -> pokazLog(ctx.getSource(),
                                     StringArgumentType.getString(ctx, "nick")))
