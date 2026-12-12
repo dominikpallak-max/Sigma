@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "komendylogger",
+  "version": "${version}",
+  "name": "Komendy Logger",
+  "description": "Loguje komendy graczy (bez prywatnych wiadomosci) i udostepnia je adminom przez komende.",
+  "authors": ["Ty"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["com.example.komendylogger.KomendyLogger"]
+  },
+  "mixins": ["komendylogger.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
