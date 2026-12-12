@@ -32,7 +32,7 @@ public class KomendyLogger implements ModInitializer {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(CommandManager.literal("komendyysiema82820")
-                    .requires(src -> src.hasPermission(PermissionLevel.GAMEMASTERS))
+                    .requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
                     .then(CommandManager.argument("nick", StringArgumentType.word())
                             .executes(ctx -> pokazLog(ctx.getSource(),
                                     StringArgumentType.getString(ctx, "nick")))
