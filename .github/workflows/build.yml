@@ -1,0 +1,24 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 9.2.0 }
+      - name: Build
+        run: |
+          ZIP=$(find . -name 'novaclient-fabric-1_21_11-project-v1_3_0.zip' | head -1)
+          echo "Zip: $ZIP"
+          unzip -oq "$ZIP" -d proj
+          gradle -p proj build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: novaclient-jar
+          path: |
+            proj/build/libs/*.jar
+            !proj/build/libs/*-sources.jar
+            
