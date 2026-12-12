@@ -34,7 +34,7 @@ jobs:
       - name: Upload zbudowanego .jar jako artefakt
         uses: actions/upload-artifact@v4
         with:
-          name: novaclient-jar
+          name: GieniekTxt-jar
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
