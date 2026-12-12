@@ -7,8 +7,7 @@
   "authors": ["Ty"],
   "contact": {},
   "license": "MIT",
-  "icon": "",
-  "environment": "server",
+  "environment": "*",
   "entrypoints": {
     "main": ["com.example.komendylogger.KomendyLogger"]
   },
